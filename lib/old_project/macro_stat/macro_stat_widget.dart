@@ -67,7 +67,8 @@ class _MacroStatWidgetState extends State<MacroStatWidget> {
                   fontStyle: FlutterFlowTheme.of(context).labelSmall.fontStyle,
                 ),
                 color: Color(0xFF777777),
-                letterSpacing: 0.0,
+                letterSpacing:
+                    FlutterFlowTheme.of(context).labelSmall.letterSpacing,
                 fontWeight: FlutterFlowTheme.of(context).labelSmall.fontWeight,
                 fontStyle: FlutterFlowTheme.of(context).labelSmall.fontStyle,
                 lineHeight: 1.4,
@@ -94,7 +95,8 @@ class _MacroStatWidgetState extends State<MacroStatWidget> {
                   fontStyle: FlutterFlowTheme.of(context).labelSmall.fontStyle,
                 ),
                 color: FlutterFlowTheme.of(context).primaryText,
-                letterSpacing: 0.0,
+                letterSpacing:
+                    FlutterFlowTheme.of(context).labelSmall.letterSpacing,
                 fontWeight: FontWeight.w600,
                 fontStyle: FlutterFlowTheme.of(context).labelSmall.fontStyle,
                 lineHeight: 1.4,

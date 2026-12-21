@@ -55,7 +55,7 @@ class _UploadCardWidgetState extends State<UploadCardWidget> {
         logFirebaseEvent('UPLOAD_CARD_COMP_Container_ON_TAP');
         logFirebaseEvent('Container_custom_action');
         await actions.obPickAndUploadPhoto(
-          widget.slot!,
+          valueOrDefault<String>(widget.slot, ''),
         );
       },
       child: Container(
@@ -115,7 +115,9 @@ class _UploadCardWidgetState extends State<UploadCardWidget> {
                                 .fontStyle,
                           ),
                           color: FlutterFlowTheme.of(context).secondaryText,
-                          letterSpacing: 0.0,
+                          letterSpacing: FlutterFlowTheme.of(context)
+                              .labelSmall
+                              .letterSpacing,
                           fontWeight: FlutterFlowTheme.of(context)
                               .labelSmall
                               .fontWeight,

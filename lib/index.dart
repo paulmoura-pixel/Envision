@@ -13,14 +13,11 @@ export '/envision_dashboard/envision_dashboard_widget.dart'
 export '/old_project/plain_solid_white_page/plain_solid_white_page_widget.dart'
     show PlainSolidWhitePageWidget;
 export '/coach_complete/coach_complete_widget.dart' show CoachCompleteWidget;
-export '/email_login/email_login_widget.dart' show EmailLoginWidget;
 export '/old_project/coach_specialties/coach_specialties_widget.dart'
     show CoachSpecialtiesWidget;
 export '/a_envision_launch/a_envision_launch_widget.dart'
     show AEnvisionLaunchWidget;
 export '/coach_setup/coach_setup_widget.dart' show CoachSetupWidget;
-export '/b_envision_welcome_pro/b_envision_welcome_pro_widget.dart'
-    show BEnvisionWelcomeProWidget;
 export '/old_project/fitness_onboarding_step_page/fitness_onboarding_step_page_widget.dart'
     show FitnessOnboardingStepPageWidget;
 export '/old_project/fitness_onboarding_step_page2/fitness_onboarding_step_page2_widget.dart'
@@ -41,3 +38,7 @@ export '/envision_auth_gate/envision_auth_gate_widget.dart'
     show EnvisionAuthGateWidget;
 export '/coach_dashboard/coach_dashboard_widget.dart' show CoachDashboardWidget;
 export '/client_join/client_join_widget.dart' show ClientJoinWidget;
+export '/email_login/email_login_widget.dart' show EmailLoginWidget;
+export '/b_envision_welcome_pro/b_envision_welcome_pro_widget.dart'
+    show BEnvisionWelcomeProWidget;
+export '/client_complete/client_complete_widget.dart' show ClientCompleteWidget;

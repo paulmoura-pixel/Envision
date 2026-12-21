@@ -120,7 +120,9 @@ class _MeasurementInputWidgetState extends State<MeasurementInputWidget> {
                                   .fontStyle,
                             ),
                             color: FlutterFlowTheme.of(context).secondaryText,
-                            letterSpacing: 0.0,
+                            letterSpacing: FlutterFlowTheme.of(context)
+                                .labelSmall
+                                .letterSpacing,
                             fontWeight: FlutterFlowTheme.of(context)
                                 .labelSmall
                                 .fontWeight,
@@ -175,7 +177,7 @@ class _MeasurementInputWidgetState extends State<MeasurementInputWidget> {
                                 'MEASUREMENT_INPUT_TextField_cs6278ls_ON_');
                             logFirebaseEvent('TextField_custom_action');
                             await actions.obSetField(
-                              widget.fieldKey!,
+                              valueOrDefault<String>(widget.fieldKey, ''),
                               _model.textController.text,
                             );
                           },

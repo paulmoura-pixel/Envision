@@ -62,7 +62,8 @@ Future obResumeSignup(BuildContext context) async {
     return;
   }
   void go(String name) {
-    if (!context.mounted) return;
+    if (!context.mounted || FirebaseAuth.instance.currentUser?.uid != user.uid)
+      return;
     final router = GoRouter.of(context);
     _trackSignup(router, user.uid);
     if (GoRouterState.of(context).name != name)
@@ -73,13 +74,28 @@ Future obResumeSignup(BuildContext context) async {
 
   try {
     final db = FirebaseFirestore.instance;
-    final userDoc = await db.collection('users').doc(user.uid).get();
+    final userRef = db.collection('users').doc(user.uid);
+    /* A brand-new sign-in can be refused until its token refreshes, so refresh and try once more. */ final userDoc =
+        await userRef.get().catchError((Object e) async {
+      await user.getIdToken(true);
+      return userRef.get();
+    },
+            test: (e) =>
+                e is FirebaseException &&
+                e.code == 'permission-denied' &&
+                FirebaseAuth.instance.currentUser?.uid == user.uid);
     final data = userDoc.data() ?? <String, dynamic>{};
     final role = data['role'];
     final step = data['onboardingStep'];
-    final draftDoc =
-        await db.collection('onboarding_drafts').doc(user.uid).get();
-    final draft = draftDoc.data() ?? <String, dynamic>{};
+    /* The draft only pre-fills answers, so signup continues without it. */ var draft =
+        <String, dynamic>{};
+    try {
+      draft = (await db.collection('onboarding_drafts').doc(user.uid).get())
+              .data() ??
+          draft;
+    } on FirebaseException catch (e) {
+      debugPrint('Signup draft could not be read: ${e.code}');
+    }
     final state = FFAppState();
     String text(String key) => (draft[key] ?? '').toString();
     double number(String key) =>
@@ -114,9 +130,17 @@ Future obResumeSignup(BuildContext context) async {
       state.envisionOnboardingComplete = false;
     });
 
-    if (data['onboardingComplete'] == true &&
-        (role == 'client' || role == 'coach')) {
-      go(role == 'coach' ? 'EnvisionCoachPro' : 'EnvisionClientDashboard');
+    // Coaches have one home. It shows setup there until it's finished, at the
+    // step they reached here or on the web. 'role' = they went back to choose.
+    if (role == 'coach' && step != 'role') {
+      go('EnvisionCoachPro');
+      return;
+    }
+    /* Clients from before setup was tracked have neither flag nor step: they are finished. */ final done =
+        data['onboardingComplete'];
+    if (role == 'client' &&
+        (done == true || (done == null && (step == null || step == '')))) {
+      go('EnvisionDashboard');
       return;
     }
     if ((role != 'client' && role != 'coach') ||
@@ -126,11 +150,9 @@ Future obResumeSignup(BuildContext context) async {
       go('CEnvisionRolePro');
       return;
     }
-    if (role == 'coach') {
-      const steps = {'CoachSetup', 'CoachSpecialties', 'CoachComplete'};
-      go(steps.contains(step) ? step as String : 'CoachSetup');
-      return;
-    }
+    // Onboarding v2: ClientJoin hosts the whole client flow and resumes its own saved step.
+    go('ClientJoin');
+    return;
     const pages = [
       'ClientJoin',
       'FitnessOnboardingStepPage7',
@@ -162,9 +184,25 @@ Future obResumeSignup(BuildContext context) async {
         state.obDaysPerWeek > 7) missing = 4;
     go(pages[requested < missing ? requested : missing]);
   } catch (error) {
+    debugPrint('Could not restore signup: $error');
+    /* Signed out (Cancel) while this was loading: go home quietly. */ if (FirebaseAuth
+            .instance.currentUser?.uid !=
+        user.uid) {
+      if (FirebaseAuth.instance.currentUser == null && context.mounted)
+        context.goNamed('BEnvisionWelcomePro');
+      return;
+    }
+    final code = error is FirebaseException ? error.code : '';
+    final message = code == 'unavailable' || code == 'deadline-exceeded'
+        ? "We couldn't open your account because the connection dropped. Check your internet, then sign in again."
+        : code == 'unauthenticated'
+            ? 'Your sign-in has expired. Sign in again to pick up where you left off.'
+            : code == 'permission-denied'
+                ? "We couldn't open your account because it doesn't have permission yet. This is a problem on our side, so please contact support."
+                : "We couldn't open your account because of a problem on our side. Wait a few minutes, then sign in again. If it keeps happening, contact support.";
     if (context.mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-          content: Text('Could not restore signup. Please try again.')));
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+          content: Text(message), duration: const Duration(seconds: 8)));
       context.goNamed('BEnvisionWelcomePro');
     }
   }

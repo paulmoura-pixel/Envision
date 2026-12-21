@@ -59,7 +59,7 @@ class _EnvClientNavProWidgetState extends State<EnvClientNavProWidget> {
             if (widget.label == 'Home')
               Icon(
                 Icons.home_rounded,
-                color: widget.selected!
+                color: valueOrDefault<bool>(widget.selected, false)
                     ? FlutterFlowTheme.of(context).lime
                     : FlutterFlowTheme.of(context).nightMuted,
                 size: 22.0,
@@ -67,7 +67,7 @@ class _EnvClientNavProWidgetState extends State<EnvClientNavProWidget> {
             if (widget.label == 'Training')
               Icon(
                 Icons.fitness_center_rounded,
-                color: widget.selected!
+                color: valueOrDefault<bool>(widget.selected, false)
                     ? FlutterFlowTheme.of(context).lime
                     : FlutterFlowTheme.of(context).nightMuted,
                 size: 22.0,
@@ -75,7 +75,7 @@ class _EnvClientNavProWidgetState extends State<EnvClientNavProWidget> {
             if (widget.label == 'Nutrition')
               Icon(
                 Icons.restaurant_rounded,
-                color: widget.selected!
+                color: valueOrDefault<bool>(widget.selected, false)
                     ? FlutterFlowTheme.of(context).lime
                     : FlutterFlowTheme.of(context).nightMuted,
                 size: 22.0,
@@ -83,7 +83,7 @@ class _EnvClientNavProWidgetState extends State<EnvClientNavProWidget> {
             if (widget.label == 'Progress')
               Icon(
                 Icons.show_chart_rounded,
-                color: widget.selected!
+                color: valueOrDefault<bool>(widget.selected, false)
                     ? FlutterFlowTheme.of(context).lime
                     : FlutterFlowTheme.of(context).nightMuted,
                 size: 22.0,
@@ -91,14 +91,14 @@ class _EnvClientNavProWidgetState extends State<EnvClientNavProWidget> {
           ],
         ),
         Text(
-          widget.label!,
+          valueOrDefault<String>(widget.label, ''),
           style: FlutterFlowTheme.of(context).labelMedium.override(
                 font: GoogleFonts.manrope(
                   fontWeight:
                       FlutterFlowTheme.of(context).labelMedium.fontWeight,
                   fontStyle: FlutterFlowTheme.of(context).labelMedium.fontStyle,
                 ),
-                color: widget.selected!
+                color: valueOrDefault<bool>(widget.selected, false)
                     ? FlutterFlowTheme.of(context).lime
                     : FlutterFlowTheme.of(context).nightMuted,
                 letterSpacing: 0.0,

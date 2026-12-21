@@ -62,7 +62,7 @@ class _ActivityCardWidgetState extends State<ActivityCardWidget> {
         logFirebaseEvent('Container_custom_action');
         await actions.obSetField(
           'activityLevel',
-          widget.value!,
+          valueOrDefault<String>(widget.value, ''),
         );
       },
       child: Container(

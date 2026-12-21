@@ -118,7 +118,9 @@ class _EnvisionBottomNavigationWidgetState
                                     Color(0x00000000),
                                   ),
                                   fontSize: 11.0,
-                                  letterSpacing: 0.0,
+                                  letterSpacing: FlutterFlowTheme.of(context)
+                                      .labelSmall
+                                      .letterSpacing,
                                   fontWeight: FlutterFlowTheme.of(context)
                                       .labelSmall
                                       .fontWeight,
@@ -168,7 +170,9 @@ class _EnvisionBottomNavigationWidgetState
                                     Color(0x00000000),
                                   ),
                                   fontSize: 11.0,
-                                  letterSpacing: 0.0,
+                                  letterSpacing: FlutterFlowTheme.of(context)
+                                      .labelSmall
+                                      .letterSpacing,
                                   fontWeight: FlutterFlowTheme.of(context)
                                       .labelSmall
                                       .fontWeight,
@@ -218,7 +222,9 @@ class _EnvisionBottomNavigationWidgetState
                                     Color(0x00000000),
                                   ),
                                   fontSize: 11.0,
-                                  letterSpacing: 0.0,
+                                  letterSpacing: FlutterFlowTheme.of(context)
+                                      .labelSmall
+                                      .letterSpacing,
                                   fontWeight: FlutterFlowTheme.of(context)
                                       .labelSmall
                                       .fontWeight,
@@ -268,7 +274,9 @@ class _EnvisionBottomNavigationWidgetState
                                     Color(0x00000000),
                                   ),
                                   fontSize: 11.0,
-                                  letterSpacing: 0.0,
+                                  letterSpacing: FlutterFlowTheme.of(context)
+                                      .labelSmall
+                                      .letterSpacing,
                                   fontWeight: FlutterFlowTheme.of(context)
                                       .labelSmall
                                       .fontWeight,
@@ -318,7 +326,9 @@ class _EnvisionBottomNavigationWidgetState
                                     Color(0x00000000),
                                   ),
                                   fontSize: 11.0,
-                                  letterSpacing: 0.0,
+                                  letterSpacing: FlutterFlowTheme.of(context)
+                                      .labelSmall
+                                      .letterSpacing,
                                   fontWeight: FlutterFlowTheme.of(context)
                                       .labelSmall
                                       .fontWeight,

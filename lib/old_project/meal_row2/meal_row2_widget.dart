@@ -137,7 +137,9 @@ class _MealRow2WidgetState extends State<MealRow2Widget> {
                                   .fontStyle,
                             ),
                             color: Color(0xFF85858D),
-                            letterSpacing: 0.0,
+                            letterSpacing: FlutterFlowTheme.of(context)
+                                .labelSmall
+                                .letterSpacing,
                             fontWeight: FlutterFlowTheme.of(context)
                                 .labelSmall
                                 .fontWeight,

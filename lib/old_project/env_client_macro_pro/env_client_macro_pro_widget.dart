@@ -76,7 +76,7 @@ class _EnvClientMacroProWidgetState extends State<EnvClientMacroProWidget> {
               ),
             ),
             Text(
-              widget.value!,
+              valueOrDefault<String>(widget.value, ''),
               style: FlutterFlowTheme.of(context).titleLarge.override(
                     font: GoogleFonts.manrope(
                       fontWeight:
@@ -93,7 +93,7 @@ class _EnvClientMacroProWidgetState extends State<EnvClientMacroProWidget> {
                   ),
             ),
             Text(
-              widget.label!,
+              valueOrDefault<String>(widget.label, ''),
               maxLines: 2,
               style: FlutterFlowTheme.of(context).bodySmall.override(
                     font: GoogleFonts.manrope(

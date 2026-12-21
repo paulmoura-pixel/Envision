@@ -59,7 +59,7 @@ class _CoachNavProWidgetState extends State<CoachNavProWidget> {
             if (widget.label == 'Overview')
               Icon(
                 Icons.grid_view_rounded,
-                color: widget.selected!
+                color: valueOrDefault<bool>(widget.selected, false)
                     ? FlutterFlowTheme.of(context).lime
                     : FlutterFlowTheme.of(context).nightMuted,
                 size: 21.0,
@@ -67,7 +67,7 @@ class _CoachNavProWidgetState extends State<CoachNavProWidget> {
             if (widget.label == 'Clients')
               Icon(
                 Icons.people_alt_rounded,
-                color: widget.selected!
+                color: valueOrDefault<bool>(widget.selected, false)
                     ? FlutterFlowTheme.of(context).lime
                     : FlutterFlowTheme.of(context).nightMuted,
                 size: 21.0,
@@ -75,7 +75,7 @@ class _CoachNavProWidgetState extends State<CoachNavProWidget> {
             if (widget.label == 'Programs')
               Icon(
                 Icons.fitness_center_rounded,
-                color: widget.selected!
+                color: valueOrDefault<bool>(widget.selected, false)
                     ? FlutterFlowTheme.of(context).lime
                     : FlutterFlowTheme.of(context).nightMuted,
                 size: 21.0,
@@ -83,7 +83,7 @@ class _CoachNavProWidgetState extends State<CoachNavProWidget> {
             if (widget.label == 'Messages')
               Icon(
                 Icons.chat_bubble_outline_rounded,
-                color: widget.selected!
+                color: valueOrDefault<bool>(widget.selected, false)
                     ? FlutterFlowTheme.of(context).lime
                     : FlutterFlowTheme.of(context).nightMuted,
                 size: 21.0,
@@ -91,14 +91,14 @@ class _CoachNavProWidgetState extends State<CoachNavProWidget> {
           ],
         ),
         Text(
-          widget.label!,
+          valueOrDefault<String>(widget.label, ''),
           style: FlutterFlowTheme.of(context).labelMedium.override(
                 font: GoogleFonts.manrope(
                   fontWeight:
                       FlutterFlowTheme.of(context).labelMedium.fontWeight,
                   fontStyle: FlutterFlowTheme.of(context).labelMedium.fontStyle,
                 ),
-                color: widget.selected!
+                color: valueOrDefault<bool>(widget.selected, false)
                     ? FlutterFlowTheme.of(context).lime
                     : FlutterFlowTheme.of(context).nightMuted,
                 letterSpacing: 0.0,

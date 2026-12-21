@@ -374,6 +374,7 @@ class ThemeTypography extends Typography {
         fontWeight: FontWeight.w600,
         fontSize: 11.0,
         height: 1.2,
+        letterSpacing: 1.2,
       );
   String get bodyLargeFamily => 'Manrope';
   bool get bodyLargeIsCustom => false;
