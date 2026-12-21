@@ -113,7 +113,8 @@ class _ClientConfirmWidgetState extends State<ClientConfirmWidget> {
                             child: CachedNetworkImage(
                               fadeInDuration: Duration(milliseconds: 500),
                               fadeOutDuration: Duration(milliseconds: 500),
-                              imageUrl: widget.trainingSpace!.gymImage,
+                              imageUrl: valueOrDefault<String>(
+                                  widget.trainingSpace?.gymImage, ''),
                               width: double.infinity,
                               height: 160.0,
                               fit: BoxFit.cover,

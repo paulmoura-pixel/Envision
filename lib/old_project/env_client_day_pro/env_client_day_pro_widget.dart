@@ -56,7 +56,7 @@ class _EnvClientDayProWidgetState extends State<EnvClientDayProWidget> {
       textBaseline: TextBaseline.alphabetic,
       children: [
         Text(
-          widget.day!,
+          valueOrDefault<String>(widget.day, ''),
           style: FlutterFlowTheme.of(context).labelSmall.override(
                 font: GoogleFonts.manrope(
                   fontWeight:
@@ -64,7 +64,8 @@ class _EnvClientDayProWidgetState extends State<EnvClientDayProWidget> {
                   fontStyle: FlutterFlowTheme.of(context).labelSmall.fontStyle,
                 ),
                 color: FlutterFlowTheme.of(context).nightMuted,
-                letterSpacing: 0.0,
+                letterSpacing:
+                    FlutterFlowTheme.of(context).labelSmall.letterSpacing,
                 fontWeight: FlutterFlowTheme.of(context).labelSmall.fontWeight,
                 fontStyle: FlutterFlowTheme.of(context).labelSmall.fontStyle,
               ),
@@ -73,12 +74,12 @@ class _EnvClientDayProWidgetState extends State<EnvClientDayProWidget> {
           width: 40.0,
           height: 40.0,
           decoration: BoxDecoration(
-            color: widget.selected!
+            color: valueOrDefault<bool>(widget.selected, false)
                 ? FlutterFlowTheme.of(context).lime
                 : FlutterFlowTheme.of(context).nightCard,
             borderRadius: BorderRadius.circular(999.0),
             border: Border.all(
-              color: widget.selected!
+              color: valueOrDefault<bool>(widget.selected, false)
                   ? FlutterFlowTheme.of(context).lime
                   : FlutterFlowTheme.of(context).nightBorder,
               width: 1.0,
@@ -86,7 +87,7 @@ class _EnvClientDayProWidgetState extends State<EnvClientDayProWidget> {
           ),
           alignment: AlignmentDirectional(0.0, 0.0),
           child: Text(
-            widget.date!,
+            valueOrDefault<String>(widget.date, ''),
             style: FlutterFlowTheme.of(context).titleSmall.override(
                   font: GoogleFonts.manrope(
                     fontWeight:
@@ -94,7 +95,7 @@ class _EnvClientDayProWidgetState extends State<EnvClientDayProWidget> {
                     fontStyle:
                         FlutterFlowTheme.of(context).titleSmall.fontStyle,
                   ),
-                  color: widget.selected!
+                  color: valueOrDefault<bool>(widget.selected, false)
                       ? FlutterFlowTheme.of(context).night
                       : FlutterFlowTheme.of(context).nightText,
                   letterSpacing: 0.0,

@@ -57,7 +57,7 @@ class _CoachScheduleRowProWidgetState extends State<CoachScheduleRowProWidget> {
       textBaseline: TextBaseline.alphabetic,
       children: [
         Text(
-          widget.time!,
+          valueOrDefault<String>(widget.time, ''),
           style: FlutterFlowTheme.of(context).labelMedium.override(
                 font: GoogleFonts.manrope(
                   fontWeight:
@@ -86,7 +86,7 @@ class _CoachScheduleRowProWidgetState extends State<CoachScheduleRowProWidget> {
             textBaseline: TextBaseline.alphabetic,
             children: [
               Text(
-                widget.person!,
+                valueOrDefault<String>(widget.person, ''),
                 style: FlutterFlowTheme.of(context).titleSmall.override(
                       font: GoogleFonts.manrope(
                         fontWeight:
@@ -103,7 +103,7 @@ class _CoachScheduleRowProWidgetState extends State<CoachScheduleRowProWidget> {
                     ),
               ),
               Text(
-                widget.detail!,
+                valueOrDefault<String>(widget.detail, ''),
                 style: FlutterFlowTheme.of(context).bodySmall.override(
                       font: GoogleFonts.manrope(
                         fontWeight:

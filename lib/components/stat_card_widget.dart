@@ -69,7 +69,7 @@ class _StatCardWidgetState extends State<StatCardWidget> {
             mainAxisAlignment: MainAxisAlignment.start,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              widget.icon!,
+              valueOrDefault<Widget>(widget.icon, const SizedBox.shrink()),
               Text(
                 valueOrDefault<String>(
                   widget.value,
@@ -103,7 +103,8 @@ class _StatCardWidgetState extends State<StatCardWidget> {
                             FlutterFlowTheme.of(context).labelSmall.fontStyle,
                       ),
                       color: FlutterFlowTheme.of(context).secondaryText,
-                      letterSpacing: 0.0,
+                      letterSpacing:
+                          FlutterFlowTheme.of(context).labelSmall.letterSpacing,
                       fontWeight:
                           FlutterFlowTheme.of(context).labelSmall.fontWeight,
                       fontStyle:

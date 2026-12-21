@@ -3,11 +3,9 @@ import '/backend/backend.dart';
 import '/flutter_flow/ff_builtin_enums.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
-import '/flutter_flow/flutter_flow_widgets.dart';
 import '/index.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'envision_auth_gate_model.dart';
 export 'envision_auth_gate_model.dart';
 
@@ -70,7 +68,7 @@ class _EnvisionAuthGateWidgetState extends State<EnvisionAuthGateWidget> {
               if (_model.gateUser?.onboardingStep == 'CoachSetup') {
                 logFirebaseEvent('EnvisionAuthGate_navigate_to');
 
-                context.goNamed(CoachSetupWidget.routeName);
+                context.goNamed(EnvisionCoachProWidget.routeName);
               } else {
                 logFirebaseEvent('EnvisionAuthGate_navigate_to');
 
@@ -117,63 +115,6 @@ class _EnvisionAuthGateWidgetState extends State<EnvisionAuthGateWidget> {
                     'assets/images/Three_Orange_Slashes_Logo.png',
                     width: double.infinity,
                     fit: BoxFit.contain,
-                  ),
-                ),
-                Text(
-                  'Envision',
-                  style: FlutterFlowTheme.of(context).bodyMedium.override(
-                        font: GoogleFonts.manrope(
-                          fontWeight: FontWeight.w800,
-                          fontStyle:
-                              FlutterFlowTheme.of(context).bodyMedium.fontStyle,
-                        ),
-                        color: FlutterFlowTheme.of(context).primaryText,
-                        fontSize: 40.0,
-                        letterSpacing: 0.0,
-                        fontWeight: FontWeight.w800,
-                        fontStyle:
-                            FlutterFlowTheme.of(context).bodyMedium.fontStyle,
-                        lineHeight: 1.4,
-                      ),
-                ),
-                FFButtonWidget(
-                  onPressed: () async {
-                    logFirebaseEvent('ENVISION_AUTH_GATE_BUTTON_BTN_ON_TAP');
-                    logFirebaseEvent('Button_auth');
-                    GoRouter.of(context).prepareAuthEvent();
-                    await authManager.signOut();
-                    GoRouter.of(context).clearRedirectLocation();
-
-                    context.goNamedAuth(
-                        BEnvisionWelcomeProWidget.routeName, context.mounted);
-                  },
-                  text: 'Button',
-                  options: FFButtonOptions(
-                    height: 40.0,
-                    padding:
-                        EdgeInsetsDirectional.fromSTEB(16.0, 0.0, 16.0, 0.0),
-                    iconPadding:
-                        EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 0.0),
-                    color: FlutterFlowTheme.of(context).primary,
-                    textStyle: FlutterFlowTheme.of(context).titleSmall.override(
-                          font: GoogleFonts.manrope(
-                            fontWeight: FlutterFlowTheme.of(context)
-                                .titleSmall
-                                .fontWeight,
-                            fontStyle: FlutterFlowTheme.of(context)
-                                .titleSmall
-                                .fontStyle,
-                          ),
-                          color: Colors.white,
-                          letterSpacing: 0.0,
-                          fontWeight: FlutterFlowTheme.of(context)
-                              .titleSmall
-                              .fontWeight,
-                          fontStyle:
-                              FlutterFlowTheme.of(context).titleSmall.fontStyle,
-                        ),
-                    elevation: 0.0,
-                    borderRadius: BorderRadius.circular(8.0),
                   ),
                 ),
               ],

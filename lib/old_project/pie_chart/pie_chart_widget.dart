@@ -203,7 +203,9 @@ class _PieChartWidgetState extends State<PieChartWidget> {
                                     ),
                                     color: Colors.white,
                                     fontSize: 10.0,
-                                    letterSpacing: 0.0,
+                                    letterSpacing: FlutterFlowTheme.of(context)
+                                        .labelSmall
+                                        .letterSpacing,
                                     fontWeight: FontWeight.bold,
                                     fontStyle: FlutterFlowTheme.of(context)
                                         .labelSmall
@@ -333,7 +335,9 @@ class _PieChartWidgetState extends State<PieChartWidget> {
                                     ),
                                     color: Colors.white,
                                     fontSize: 10.0,
-                                    letterSpacing: 0.0,
+                                    letterSpacing: FlutterFlowTheme.of(context)
+                                        .labelSmall
+                                        .letterSpacing,
                                     fontWeight: FontWeight.bold,
                                     fontStyle: FlutterFlowTheme.of(context)
                                         .labelSmall
@@ -443,7 +447,9 @@ class _PieChartWidgetState extends State<PieChartWidget> {
                                     ),
                                     color: FlutterFlowTheme.of(context)
                                         .secondaryText,
-                                    letterSpacing: 0.0,
+                                    letterSpacing: FlutterFlowTheme.of(context)
+                                        .labelSmall
+                                        .letterSpacing,
                                     fontWeight: FlutterFlowTheme.of(context)
                                         .labelSmall
                                         .fontWeight,

@@ -98,7 +98,7 @@ class _CoachKpiProWidgetState extends State<CoachKpiProWidget> {
               child: Container(),
             ),
             Text(
-              widget.value!,
+              valueOrDefault<String>(widget.value, ''),
               style: FlutterFlowTheme.of(context).headlineMedium.override(
                     font: GoogleFonts.outfit(
                       fontWeight: FlutterFlowTheme.of(context)
@@ -116,7 +116,7 @@ class _CoachKpiProWidgetState extends State<CoachKpiProWidget> {
                   ),
             ),
             Text(
-              widget.label!,
+              valueOrDefault<String>(widget.label, ''),
               style: FlutterFlowTheme.of(context).bodySmall.override(
                     font: GoogleFonts.manrope(
                       fontWeight:

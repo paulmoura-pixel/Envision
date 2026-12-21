@@ -28,21 +28,6 @@ class CheckUsernameCloudFunctionCallResponse {
   dynamic data;
 }
 
-class FinalizeOnboardingCloudFunctionCallResponse {
-  FinalizeOnboardingCloudFunctionCallResponse({
-    this.errorCode,
-    this.succeeded,
-    this.jsonBody,
-    this.resultAsString,
-    this.data,
-  });
-  String? errorCode;
-  bool? succeeded;
-  dynamic jsonBody;
-  String? resultAsString;
-  dynamic data;
-}
-
 class GenerateCoachCodeCloudFunctionCallResponse {
   GenerateCoachCodeCloudFunctionCallResponse({
     this.errorCode,
@@ -60,6 +45,21 @@ class GenerateCoachCodeCloudFunctionCallResponse {
 
 class ListCoachClientsCloudFunctionCallResponse {
   ListCoachClientsCloudFunctionCallResponse({
+    this.errorCode,
+    this.succeeded,
+    this.jsonBody,
+    this.resultAsString,
+    this.data,
+  });
+  String? errorCode;
+  bool? succeeded;
+  dynamic jsonBody;
+  String? resultAsString;
+  dynamic data;
+}
+
+class FinalizeOnboardingCloudFunctionCallResponse {
+  FinalizeOnboardingCloudFunctionCallResponse({
     this.errorCode,
     this.succeeded,
     this.jsonBody,

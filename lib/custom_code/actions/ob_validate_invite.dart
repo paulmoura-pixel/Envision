@@ -24,9 +24,32 @@ Future<dynamic> obValidateInvite(String code) async {
     });
     return data;
   } on FirebaseFunctionsException catch (e) {
-    return {'error': e.message ?? 'Invalid code'};
-  } catch (_) {
-    return {'error': 'Something went wrong. Try again.'};
+    debugPrint('Coach code check failed: ${e.code}');
+    final said = e.message ?? '';
+    final fromServer = const [
+          'invalid-argument',
+          'not-found',
+          'failed-precondition',
+          'resource-exhausted'
+        ].contains(e.code) &&
+        said.contains(' ') &&
+        said != said.toUpperCase();
+    if (fromServer) return {'error': said};
+    if (e.code == 'unauthenticated')
+      return {
+        'error':
+            'Your sign-in has expired. Go back to the welcome page, sign in again, then enter your code.'
+      };
+    return {
+      'error':
+          "We couldn't check that code because we couldn't reach our server. Check your internet, then try again."
+    };
+  } catch (e) {
+    debugPrint('Coach code result could not be read: $e');
+    return {
+      'error':
+          "We couldn't check that code because of a problem on our side, not your code. Wait a few minutes, then try again."
+    };
   }
 }
 

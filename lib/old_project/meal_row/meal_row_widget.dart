@@ -72,7 +72,8 @@ class _MealRowWidgetState extends State<MealRowWidget> {
                       shape: BoxShape.rectangle,
                     ),
                     alignment: AlignmentDirectional(0.0, 0.0),
-                    child: widget.icon!,
+                    child: valueOrDefault<Widget>(
+                        widget.icon, const SizedBox.shrink()),
                   ),
                   Expanded(
                     flex: 1,
@@ -117,7 +118,9 @@ class _MealRowWidgetState extends State<MealRowWidget> {
                                           .fontStyle,
                                     ),
                                     color: Color(0xFF777777),
-                                    letterSpacing: 0.0,
+                                    letterSpacing: FlutterFlowTheme.of(context)
+                                        .labelSmall
+                                        .letterSpacing,
                                     fontWeight: FlutterFlowTheme.of(context)
                                         .labelSmall
                                         .fontWeight,

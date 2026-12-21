@@ -59,7 +59,7 @@ class _DayButtonWidgetState extends State<DayButtonWidget> {
       onTap: () async {
         logFirebaseEvent('DAY_BUTTON_COMP_Container_ON_TAP');
         logFirebaseEvent('Container_update_app_state');
-        FFAppState().obDaysPerWeek = widget.dayNum!;
+        FFAppState().obDaysPerWeek = valueOrDefault<int>(widget.dayNum, 0);
         _model.updatePage(() {});
       },
       child: Container(

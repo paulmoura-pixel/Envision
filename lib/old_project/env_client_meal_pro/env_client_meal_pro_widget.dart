@@ -100,7 +100,7 @@ class _EnvClientMealProWidgetState extends State<EnvClientMealProWidget> {
                 textBaseline: TextBaseline.alphabetic,
                 children: [
                   Text(
-                    widget.mealName!,
+                    valueOrDefault<String>(widget.mealName, ''),
                     maxLines: 1,
                     style: FlutterFlowTheme.of(context).titleSmall.override(
                           font: GoogleFonts.manrope(
@@ -121,7 +121,7 @@ class _EnvClientMealProWidgetState extends State<EnvClientMealProWidget> {
                         ),
                   ),
                   Text(
-                    widget.meta!,
+                    valueOrDefault<String>(widget.meta, ''),
                     maxLines: 1,
                     style: FlutterFlowTheme.of(context).bodySmall.override(
                           font: GoogleFonts.manrope(
@@ -144,7 +144,7 @@ class _EnvClientMealProWidgetState extends State<EnvClientMealProWidget> {
               ),
             ),
             Text(
-              widget.time!,
+              valueOrDefault<String>(widget.time, ''),
               style: FlutterFlowTheme.of(context).labelMedium.override(
                     font: GoogleFonts.manrope(
                       fontWeight:

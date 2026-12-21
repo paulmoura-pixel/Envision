@@ -89,7 +89,7 @@ class _GoalCardWidgetState extends State<GoalCardWidget> {
               mainAxisAlignment: MainAxisAlignment.start,
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                widget.icon!,
+                valueOrDefault<Widget>(widget.icon, const SizedBox.shrink()),
                 Expanded(
                   flex: 1,
                   child: Column(

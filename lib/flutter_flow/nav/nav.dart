@@ -7,6 +7,8 @@ import '/backend/backend.dart';
 
 import '/auth/base_auth_user_provider.dart';
 
+import '/backend/push_notifications/push_notifications_handler.dart'
+    show PushNotificationsHandler;
 import '/flutter_flow/flutter_flow_util.dart';
 
 import '/index.dart';
@@ -141,11 +143,6 @@ GoRouter createRouter(AppStateNotifier appStateNotifier, [Widget? entryPage]) =>
           builder: (context, params) => CoachCompleteWidget(),
         ),
         FFRoute(
-          name: EmailLoginWidget.routeName,
-          path: EmailLoginWidget.routePath,
-          builder: (context, params) => EmailLoginWidget(),
-        ),
-        FFRoute(
           name: CoachSpecialtiesWidget.routeName,
           path: CoachSpecialtiesWidget.routePath,
           builder: (context, params) => CoachSpecialtiesWidget(),
@@ -159,11 +156,6 @@ GoRouter createRouter(AppStateNotifier appStateNotifier, [Widget? entryPage]) =>
           name: CoachSetupWidget.routeName,
           path: CoachSetupWidget.routePath,
           builder: (context, params) => CoachSetupWidget(),
-        ),
-        FFRoute(
-          name: BEnvisionWelcomeProWidget.routeName,
-          path: BEnvisionWelcomeProWidget.routePath,
-          builder: (context, params) => BEnvisionWelcomeProWidget(),
         ),
         FFRoute(
           name: FitnessOnboardingStepPageWidget.routeName,
@@ -224,6 +216,21 @@ GoRouter createRouter(AppStateNotifier appStateNotifier, [Widget? entryPage]) =>
               ParamType.String,
             ),
           ),
+        ),
+        FFRoute(
+          name: EmailLoginWidget.routeName,
+          path: EmailLoginWidget.routePath,
+          builder: (context, params) => EmailLoginWidget(),
+        ),
+        FFRoute(
+          name: BEnvisionWelcomeProWidget.routeName,
+          path: BEnvisionWelcomeProWidget.routePath,
+          builder: (context, params) => BEnvisionWelcomeProWidget(),
+        ),
+        FFRoute(
+          name: ClientCompleteWidget.routeName,
+          path: ClientCompleteWidget.routePath,
+          builder: (context, params) => ClientCompleteWidget(),
         )
       ].map((r) => r.toRoute(appStateNotifier)).toList(),
     );
@@ -418,7 +425,7 @@ class FFRoute {
                     ),
                   ),
                 )
-              : page;
+              : PushNotificationsHandler(child: page);
 
           final transitionInfo = state.transitionInfo;
           return transitionInfo.hasTransition

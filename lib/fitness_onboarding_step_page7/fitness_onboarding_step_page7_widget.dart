@@ -641,7 +641,7 @@ class _FitnessOnboardingStepPage7WidgetState
                           } else {
                             logFirebaseEvent('Button_navigate_to');
 
-                            context.goNamed(EnvisionDashboardWidget.routeName);
+                            context.goNamed(ClientCompleteWidget.routeName);
                           }
                         } else {
                           logFirebaseEvent('Button_show_snack_bar');

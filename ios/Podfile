@@ -29,6 +29,7 @@ require File.expand_path(File.join('packages', 'flutter_tools', 'bin', 'podhelpe
 flutter_ios_podfile_setup
 
 target 'Runner' do
+  pod 'GoogleUtilities'
   use_frameworks! :linkage => :static
   use_modular_headers!
 
@@ -43,7 +44,12 @@ post_install do |installer|
       config.build_settings.delete 'IPHONEOS_DEPLOYMENT_TARGET'
       
     end
-
   end
+end
+
+target 'ImageNotification' do
+  use_frameworks! :linkage => :static
+  pod 'Firebase/Messaging', '12.19.3'
+  pod 'GoogleUtilities'
 end
 
